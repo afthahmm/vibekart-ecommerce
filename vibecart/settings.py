@@ -34,6 +34,11 @@ ALLOWED_HOSTS = [
     "vibekart-ecommerce-website.vercel.app",
 ]
 
+for env_name in ("VERCEL_URL", "VERCEL_BRANCH_URL"):
+    hostname = os.getenv(env_name)
+    if hostname and hostname not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(hostname)
+
 
 # Application definition
 
