@@ -1,0 +1,34 @@
+{% load getstatus %}
+<div class="small-container cart-container">
+   
+    {% if orders and orders.exists %}
+   
+    <table>
+        <thead>
+            <tr>
+                <th>order ID</th>
+                <th>Date</th>
+                <th>Total Price</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        {% for order in orders %}
+        <tbody>
+            <tr>
+                <td>{{ order.id }}</td>
+                <td>{{ order.created_at }}</td>
+                <td>{{ order.total_price }}</td>
+                <td>{% getstatus order.order_status %}</td>
+            </tr>
+            
+        </tbody>
+        {% endfor %}
+    </table>
+  {% else %}
+    <div style="text-align: center; padding: 50px;">
+        <h2>You have no orders yet!</h2>
+        <a href="{% url 'list_product' %}" class="btn">Go Shopping</a>
+    </div>
+    {% endif %}
+</div>
+

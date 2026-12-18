@@ -1,0 +1,60 @@
+{% load static %}
+
+<div class="small-container cart-container">
+    {% if cart and cart.added_items.exists %}
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Size</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cart_item in cart.added_items.all %}
+            <tr>
+                <td>
+                    <div class="cart-info">
+                        <img src="{{ cart_item.product.image.url }}">
+                        <div>
+                            <p><strong>{{ cart_item.product.title }}</strong></p>
+                            <small>Price: ₹{{ cart_item.product.price }}</small>
+                            <br>
+                            <a href="{% url 'remove_from_cart' cart_item.id %}">Remove</a>
+                        </div>
+                    </div>
+                </td>
+                <td><input type="number" value="{{ cart_item.quantity }}" readonly></td>
+                <td><input type="number" value="{{ cart_item.size }}" readonly></td>
+                <td>₹{{ cart_item.subtotal }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="total-price">
+        <table>
+            <tr>
+                <td>Total</td>
+                <td><strong>₹{{ total_price }}</strong></td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align: right;">
+                    <form method="post" action="{% url 'checkout' %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+                    <input type="hidden" name="total_price" value="{{ total_price }}">
+                        <button type="submit" class="btn">Proceed to Checkout</button>
+                    </form> 
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 50px;">
+        <h2>Your cart is empty!</h2>
+        <a href="{% url 'list_product' %}" class="btn">Go Shopping</a>
+    </div>
+    {% endif %}
+</div>
+
