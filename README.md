@@ -89,7 +89,7 @@ The application is hosted on Vercel. GitHub Pages is not the application runtime
 **Developer:** Afthah MM (Afthah Bin Rafi)
 
 - Backend: fully human-developed by the developer.
-- UI/UX: manually designed with AI assistance.
+- UI     : manually designed with AI assistance.
 - Purpose: e-commerce selling website and full-stack résumé/portfolio project.
 
 **Email:** [afthahbinrafi.official@gmail.com](mailto:afthahbinrafi.official@gmail.com)
