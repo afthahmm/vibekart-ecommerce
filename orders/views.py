@@ -3,6 +3,9 @@ from customers.models import Customer
 from . models import Order, OrderedItem
 from django.contrib import messages
 from product.models import Product
+from django.db import transaction
+from django.views.decorators.http import require_http_methods
+from decimal import Decimal, ROUND_HALF_UP
 
 # Create your views here.
 def show_cart(request):
@@ -29,48 +32,165 @@ def show_cart(request):
     return render(request, 'cart.html', context)
 
 
+
+@require_http_methods(["GET", "POST"])
 def checkout_cart(request):
+
     if not request.user.is_authenticated:
-         return redirect('account') # user login allenkil login page-ilekku redirect cheyyunnu
-    if request.method == "POST":
-        try:
-            user = request.user
-            customer, _ = Customer.objects.get_or_create(user=user)
-            product_id = request.POST.get("product_id")
-            total = float(request.POST.get("total_price"))
-            
-            order_obj = Order.objects.filter(
-                owner=customer,
-                order_status=Order.CART_STAGE,
-            ).first()
-            print("ORDER FOUND:", order_obj)
-            if order_obj:
-                order_obj.order_status = Order.ORDER_CONFIRMED
-                order_obj.total_price = total
-                order_obj.product_id = product_id
-                order_obj.save()
-                status_message = "Your order is processed. "
-                messages.success(request, status_message)
-                
-            else:
-                error_message = "Unable to process order. "
-                messages.error(request, error_message)
-        except Exception as e:
-            print(e)
-            error_message = "An error occurred while processing your order. Please try again."
-            messages.error(request, error_message)
+        return redirect("account")
+
+    customer = Customer.objects.filter(
+        user=request.user
+    ).first()
+
+    if customer is None:
+        messages.error(
+            request,
+            "Customer profile not found."
+        )
         return redirect("cart")
 
+    with transaction.atomic():
+
+        cart = Order.objects.select_for_update().filter(
+            owner=customer,
+            order_status=Order.CART_STAGE
+        ).first()
+
+        if cart is None:
+            messages.error(
+                request,
+                "Your shopping cart is empty."
+            )
+            return redirect("cart")
+
+        items = list(
+            cart.added_items.select_related("product").all()
+        )
+
+        if not items:
+            messages.error(
+                request,
+                "Your shopping cart is empty."
+            )
+            return redirect("cart")
+
+        total_price = Decimal("0.00")
+
+        for item in items:
+
+            if (
+                item.product is None
+                or item.quantity <= 0
+                or item.product.delete_status != Product.LIVE
+            ):
+                messages.error(
+                    request,
+                    "An item in your cart is unavailable."
+                )
+                return redirect("cart")
+
+            price = Decimal(str(item.product.price))
+
+            if not price.is_finite() or price < 0:
+                messages.error(
+                    request,
+                    "Invalid product price."
+                )
+                return redirect("cart")
+
+            item.checkout_subtotal = (
+                price * item.quantity
+            ).quantize(
+                Decimal("0.01"),
+                rounding=ROUND_HALF_UP
+            )
+
+            total_price += item.checkout_subtotal
+
+        if request.method == "POST":
+
+            if request.POST.get("cart_id") != str(cart.id):
+                messages.error(
+                    request,
+                    "Your cart has changed. Please review it."
+                )
+                return redirect("checkout")
+
+            if request.POST.get("confirm_order") != "yes":
+                messages.error(
+                    request,
+                    "Please confirm your delivery details."
+                )
+                return redirect("checkout")
+
+            if (
+                not customer.address.strip()
+                or not customer.phone.strip()
+            ):
+                messages.error(
+                    request,
+                    "Delivery address and phone are required."
+                )
+                return redirect("checkout")
+
+            cart.total_price = float(total_price)
+            cart.order_status = Order.ORDER_CONFIRMED
+
+            cart.save(
+                update_fields=[
+                    "total_price",
+                    "order_status",
+                    "updated_at"
+                ]
+            )
+
+            messages.success(
+                request,
+                "Your order has been placed successfully."
+            )
+
+            return redirect("orders")
+
+        context = {
+            "cart": cart,
+            "items": items,
+            "customer": customer,
+            "total_price": total_price,
+        }
+
+    return render(
+        request,
+        "checkout.html",
+        context
+    )
+
 def show_orders(request):
+
     if not request.user.is_authenticated:
-         return redirect('account') 
-    user = request.user
-    customer = user.customer_profile
-    all_orders = Order.objects.filter(owner=customer).exclude(order_status=Order.CART_STAGE).order_by('-created_at')
+        return redirect("account")
+
+    customer = Customer.objects.filter(
+        user=request.user
+    ).first()
+
+    all_orders = Order.objects.filter(
+        owner=customer
+    ).exclude(
+        order_status=Order.CART_STAGE
+    ).prefetch_related(
+        "added_items__product"
+    ).order_by("-created_at") if customer else Order.objects.none()
+
     context = {
-        'orders': all_orders
+        "orders": all_orders
     }
-    return render(request, 'orders.html', context)
+
+    return render(
+        request,
+        "orders.html",
+        context
+    )
 
 
 def add_to_cart(request):

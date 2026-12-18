@@ -1,23 +1,100 @@
+
 {% load static %}
-<div class="navbar">
+
+<header class="navbar">
+
+    <!-- Brand Logo -->
+
     <div class="logo">
-        <a href="index.html"><img src="{% static 'images/logo-top.png' %}" alt="logo" width="125px"></a>
+        <a href="{% url 'Home' %}">
+            <img src="{% static 'images/logo-main.png' %}"
+                 alt="VibeKart"
+                 width="125">
+        </a>
     </div>
-    <nav>
+
+    <!-- Main Navigation -->
+
+    <nav aria-label="Main navigation">
+
         <ul id="MenuItems">
-            <li><a href="{% url 'Home' %}">Home</a></li>
-            <li><a href="{% url 'list_product' %}">Products</a></li>
+
+            <li>
+                <a href="{% url 'Home' %}">Home</a>
+            </li>
+
+            <li>
+                <a href="{% url 'list_product' %}">Products</a>
+            </li>
+
             {% if not user.is_authenticated %}
-            <li><a href="{% url 'account' %}">Account</a></li>
+
+            <li>
+                <a href="{% url 'account' %}">Account</a>
+            </li>
+
             {% else %}
-            <li><a href="{% url 'orders' %}">Orders</a></li>
-            <li><a href="{% url 'logout' %}">Logout</a></li>
+
+            <li>
+                <a href="{% url 'orders' %}">Orders</a>
+            </li>
+
+            <li>
+                <a href="{% url 'logout' %}">Logout</a>
+            </li>
+
             {% endif %}
+
         </ul>
-        </ul>
+
     </nav>
+
+    <!-- Shopping Cart -->
+
     {% if user.is_authenticated %}
-    <a href="{% url 'cart' %}"><img src="{% static 'images/cart.png' %}" width="30px" height="30px"></a>
-    <img src="{% static 'images/menu.png' %}" class="menu-icon" onclick="menutoggle()">
+
+    <a href="{% url 'cart' %}"
+       class="cart-link"
+       aria-label="Shopping Cart">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="24"
+             height="24"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+            <circle cx="9" cy="21" r="1"></circle>
+
+            <circle cx="20" cy="21" r="1"></circle>
+
+            <path d="M1 1h4l2.68 13.39
+                     a2 2 0 0 0 2 1.61h9.72
+                     a2 2 0 0 0 2-1.61L23 6H6">
+            </path>
+
+        </svg>
+
+    </a>
+
     {% endif %}
-</div>
+
+    <!-- Mobile Menu -->
+
+    <button type="button"
+            class="menu-icon"
+            aria-label="Toggle navigation"
+            aria-controls="MenuItems"
+            onclick="menutoggle()">
+
+        <img src="{% static 'images/menu.png' %}"
+             alt=""
+             width="28">
+
+    </button>
+
+</header>

@@ -9,4 +9,19 @@ __pycache__/
 .vercel/
 *.log
 media/
-vibecart/settings.py
+# Generated files
+staticfiles/
+__pycache__/
+*.pyc
+
+# Local environment
+.venv/
+.env
+.env.*
+!.env.example
+
+# Local database
+*.sqlite3
+
+# Unnecessary archive
+static/zip css.zip

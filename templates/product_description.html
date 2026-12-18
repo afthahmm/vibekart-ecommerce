@@ -1,53 +1,212 @@
+
 {% load static %}
 
-<div class="small-container single-product">
-        <div class="row">
-            <div class="col-2">
-                <img src="   {{ product.image.url }}" width="100%" id="ProductImg">
+<section class="product-detail">
 
-                <div class="small-img-row">
-                    <div class="small-img-col">
-                        {% if product.small_image1 %}
-                         <img src="{{ product.small_image1.url }}" width="100%" class="small-img">
-                        {% endif %}
-                    </div>
-                    <div class="small-img-col">
-                        {% if product.small_image2 %}
-                         <img src="{{ product.small_image2.url }}" width="100%" class="small-img">
-                        {% endif %}
-                    </div>
-                    <div class="small-img-col">
-                        {% if product.small_image3 %}
-                         <img src="{{ product.small_image3.url }}" width="100%" class="small-img">
-                        {% endif %}
-                    </div>
+    <!-- Breadcrumb -->
+
+    <nav class="product-breadcrumb" aria-label="Breadcrumb">
+        <a href="{% url 'Home' %}">Home</a>
+        <span>/</span>
+        <a href="{% url 'list_product' %}">Products</a>
+        <span>/</span>
+        <span aria-current="page">{{ product.title }}</span>
+    </nav>
+
+    <div class="detail-grid">
+
+        <!-- Product Gallery -->
+
+        <div class="detail-gallery">
+
+            <div class="detail-main-image">
+                <img src="{{ product.image.url }}"
+                     alt="{{ product.title }}"
+                     id="ProductImg">
+            </div>
+
+            <div class="detail-thumbnails">
+
+                <button type="button"
+                        class="detail-thumbnail"
+                        aria-label="View main product image">
+
+                    <img src="{{ product.image.url }}"
+                         alt="{{ product.title }}"
+                         class="small-img">
+
+                </button>
+
+                {% if product.small_image1 %}
+
+                <button type="button"
+                        class="detail-thumbnail"
+                        aria-label="View product image 2">
+
+                    <img src="{{ product.small_image1.url }}"
+                         alt="{{ product.title }} - View 2"
+                         class="small-img">
+
+                </button>
+
+                {% endif %}
+
+                {% if product.small_image2 %}
+
+                <button type="button"
+                        class="detail-thumbnail"
+                        aria-label="View product image 3">
+
+                    <img src="{{ product.small_image2.url }}"
+                         alt="{{ product.title }} - View 3"
+                         class="small-img">
+
+                </button>
+
+                {% endif %}
+
+                {% if product.small_image3 %}
+
+                <button type="button"
+                        class="detail-thumbnail"
+                        aria-label="View product image 4">
+
+                    <img src="{{ product.small_image3.url }}"
+                         alt="{{ product.title }} - View 4"
+                         class="small-img">
+
+                </button>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <!-- Product Information -->
+
+        <div class="detail-content">
+
+            <span class="detail-label">
+                VIBEKART COLLECTION
+            </span>
+
+            <h1>{{ product.title }}</h1>
+
+            <p class="detail-price">
+                ₹{{ product.price|floatformat:2 }}
+            </p>
+
+            <div class="detail-divider"></div>
+
+            <!-- Add to Cart Form -->
+
+            <form method="post"
+                  action="{% url 'add_to_cart' %}"
+                  enctype="multipart/form-data"
+                  class="detail-form">
+
+                {% csrf_token %}
+
+                <input type="hidden"
+                       name="product_id"
+                       value="{{ product.id }}">
+
+                <div class="detail-field">
+
+                    <label for="product-size">
+                        Select Size
+                    </label>
+
+                    <select name="size" id="product-size">
+                        <option>Select Size</option>
+                        <option>XXL</option>
+                        <option>XL</option>
+                        <option>L</option>
+                        <option>M</option>
+                        <option>S</option>
+                    </select>
+
                 </div>
 
-            </div>
-            <div class="col-2">
-                <p>{{ product.title }}</p>
-                <h1>{{ product.title }}</h1>
-                <h4>₹{{ product.price|floatformat:2 }}</h4>
+                <div class="detail-field">
 
-                <form method="post" action="{% url 'add_to_cart' %}" enctype="multipart/form-data">
-                    {% csrf_token %}
-                <select name="size" >
-                    <option>Select Size</option>
-                    <option>XXL</option>
-                    <option>XL</option>
-                    <option>L</option>
-                    <option>M</option>
-                    <option>S</option>
-                </select> 
-                <input type="hidden" name="product_id" value="{{ product.id }}">
-                <input type="number" name="quantity" value="1">
-                <h3>Product Details <i class="fa fa-indent"></i></h3>
-                <br>
+                    <label for="product-quantity">
+                        Quantity
+                    </label>
+
+                    <input type="number"
+                           name="quantity"
+                           id="product-quantity"
+                           value="1"
+                           min="1"
+                           step="1"
+                           required>
+
+                </div>
+
+                <button type="submit"
+                        class="detail-cart-button">
+
+                    <i class="fa fa-shopping-bag"
+                       aria-hidden="true"></i>
+
+                    Add to Cart
+
+                </button>
+
+            </form>
+
+            <div class="detail-description">
+
+                <h2>Product Details</h2>
+
                 <p>{{ product.description }}</p>
-                <br>
-                <br>
-                <button type="submit" class="btn">Add To Cart</button>
-                </form>
+
             </div>
+
         </div>
+
     </div>
+
+</section>
+
+<script>
+    (() => {
+        const gallery = document.querySelector('.detail-gallery');
+
+        if (!gallery) return;
+
+        const mainImage = gallery.querySelector('#ProductImg');
+        const thumbnails = gallery.querySelectorAll('.detail-thumbnail');
+
+        if (!mainImage) return;
+
+        thumbnails.forEach((button, index) => {
+
+            button.setAttribute(
+                'aria-pressed',
+                index === 0 ? 'true' : 'false'
+            );
+
+            button.addEventListener('click', () => {
+
+                const image = button.querySelector('img');
+
+                if (!image) return;
+
+                mainImage.src = image.src;
+                mainImage.alt = image.alt;
+
+                thumbnails.forEach(item => {
+                    item.setAttribute('aria-pressed', 'false');
+                });
+
+                button.setAttribute('aria-pressed', 'true');
+
+            });
+
+        });
+
+    })();
+</script>

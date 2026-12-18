@@ -1,0 +1,190 @@
+
+<section class="category-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-label">
+                EXPLORE OUR COLLECTIONS
+            </span>
+
+            <h2>Shop by Category</h2>
+
+            <p>Find exactly what you're looking for.</p>
+
+        </div>
+
+        <a href="{% url 'list_product' %}"
+           class="view-all">
+            View all &rarr;
+        </a>
+
+    </div>
+
+    <div class="category-grid">
+
+        <!-- Fashion -->
+
+        <a href="{% url 'list_product' %}?category=fashion"
+           class="category-item">
+
+            <div class="category-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M16 3 21 6l2 5-5 2v8H6v-8l-5-2 2-5 5-3"/>
+                    <path d="M8 3a4 4 0 0 0 8 0"/>
+
+                </svg>
+
+            </div>
+
+            <span>Fashion</span>
+
+        </a>
+
+        <!-- Electronics -->
+
+        <a href="{% url 'list_product' %}?category=electronics"
+           class="category-item">
+
+            <div class="category-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M3 14v-3a9 9 0 0 1 18 0v3"/>
+                    <rect x="3" y="13" width="5" height="8" rx="2"/>
+                    <rect x="16" y="13" width="5" height="8" rx="2"/>
+
+                </svg>
+
+            </div>
+
+            <span>Electronics</span>
+
+        </a>
+
+        <!-- Beauty -->
+
+        <a href="{% url 'list_product' %}?category=beauty"
+           class="category-item">
+
+            <div class="category-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="6" y="9" width="12" height="12" rx="3"/>
+                    <path d="M9 9V6h6v3M10 6V3h4v3"/>
+                    <path d="M9 15h6"/>
+
+                </svg>
+
+            </div>
+
+            <span>Beauty</span>
+
+        </a>
+
+        <!-- Home and Living -->
+
+        <a href="{% url 'list_product' %}?category=home-living"
+           class="category-item">
+
+            <div class="category-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M6 12V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v5"/>
+                    <path d="M6 12a2 2 0 0 0-4 0v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v3H6z"/>
+                    <path d="M5 19v2M19 19v2"/>
+
+                </svg>
+
+            </div>
+
+            <span>Home &amp; Living</span>
+
+        </a>
+
+        <!-- Watches -->
+
+        <a href="{% url 'list_product' %}?category=watches"
+           class="category-item">
+
+            <div class="category-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <circle cx="12" cy="12" r="6"/>
+                    <path d="M9 6 10 2h4l1 4"/>
+                    <path d="m9 18 1 4h4l1-4"/>
+                    <path d="M12 9v3l2 1"/>
+
+                </svg>
+
+            </div>
+
+            <span>Watches</span>
+
+        </a>
+
+        <!-- Accessories -->
+
+        <a href="{% url 'list_product' %}?category=accessories"
+           class="category-item">
+
+            <div class="category-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M5 7h14l2 14H3L5 7z"/>
+                    <path d="M9 9V5a3 3 0 0 1 6 0v4"/>
+
+                </svg>
+
+            </div>
+
+            <span>Accessories</span>
+
+        </a>
+
+    </div>
+
+</section>

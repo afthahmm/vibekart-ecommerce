@@ -1,37 +1,92 @@
+
 {% extends 'blank_layout.html' %}
-{% block banner %} 
-{% include 'account_banner.html' %} 
+
+{% block banner %}
+
+    {% include 'account_banner.html' %}
 
 {% endblock banner %}
+
+
 {% block content %}
-  
+
 {% block extra_scripts %}
+
 <script>
-        var LoginForm = document.getElementById("LoginForm");
-        var RegForm = document.getElementById("RegForm");
-        var Indicator = document.getElementById("Indicator");
-        function register() {
-            RegForm.style.transform = "translatex(0px)";
-            LoginForm.style.transform = "translatex(0px)";
-            Indicator.style.transform = "translateX(100px)";
 
-        }
-        function login() {
-            RegForm.style.transform = "translatex(300px)";
-            LoginForm.style.transform = "translatex(300px)";
-            Indicator.style.transform = "translateX(0px)";
+    function setAuthMode(mode) {
 
-        }
+        const isRegister = mode === "register";
+
+        const loginForm = document.getElementById("LoginForm");
+        const regForm = document.getElementById("RegForm");
+
+        const loginTab = document.getElementById("login-tab");
+        const registerTab = document.getElementById("register-tab");
+
+        loginForm.hidden = isRegister;
+        regForm.hidden = !isRegister;
+
+        loginTab.classList.toggle("active", !isRegister);
+        registerTab.classList.toggle("active", isRegister);
+
+        loginTab.setAttribute("aria-pressed", String(!isRegister));
+        registerTab.setAttribute("aria-pressed", String(isRegister));
+
+        document.getElementById("auth-title").textContent =
+            isRegister ? "Create your account." : "Welcome back.";
+
+        document.getElementById("auth-subtitle").textContent =
+            isRegister
+                ? "Join VibeKart and discover more."
+                : "Sign in to continue shopping.";
+
+    }
+
+    function login() {
+        setAuthMode("login");
+    }
+
+    function register() {
+        setAuthMode("register");
+    }
+
+    function togglePassword(inputId, button) {
+
+        const input = document.getElementById(inputId);
+
+        const isVisible = input.type === "password";
+
+        input.type = isVisible ? "text" : "password";
+
+        button.setAttribute(
+            "aria-label",
+            isVisible ? "Hide password" : "Show password"
+        );
+
+        button.setAttribute(
+            "aria-pressed",
+            String(isVisible)
+        );
+
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        {% if register %}
+
+            register();
+
+        {% else %}
+
+            login();
+
+        {% endif %}
+
+    });
+
 </script>
-{% if register %}
-    <script>
-      register();
-    </script>
-    {% else %}
-    <script>
-      login();
-    </script>
-    {% endif %}
+
 {% endblock extra_scripts %}
 
 {% endblock content %}

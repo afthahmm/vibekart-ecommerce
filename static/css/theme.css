@@ -1,0 +1,21 @@
+/* VibeKart Design Tokens */
+
+:root {
+    --color-bg: #F7F6F2;
+    --color-primary: #182420;
+    --color-primary-hover: #30443B;
+    --color-accent: #9C542D;
+    --color-surface: #FFFFFF;
+    --color-text: #4B514D;
+    --color-muted: #686F69;
+    --color-sand: #EAE7DF;
+    --color-border: #E2E0D9;
+    --color-border-strong: #92968F;
+    --color-image: #F2F1ED;
+    --color-footer-text: #D3D8D3;
+    --color-footer-border: #52615A;
+    --color-error: #B42318;
+    --color-success: #237A42;
+    --color-navbar: rgba(247, 246, 242, 0.78);
+    --focus-ring: #9C542D;
+}

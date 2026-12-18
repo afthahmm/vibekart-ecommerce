@@ -39,7 +39,7 @@ class OrderedItem(models.Model):
     product = models.ForeignKey(Product, on_delete=models.SET_NULL,
                                  null=True, related_name='added_carts')
     quantity = models.IntegerField(default=1)
-    size = models.CharField(max_length=10, default='M')
+    size = models.CharField(max_length=50, default='M')
     owner = models.ForeignKey(Order, on_delete=models.CASCADE, 
                               related_name='added_items')
 

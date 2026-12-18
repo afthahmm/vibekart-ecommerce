@@ -1,0 +1,196 @@
+
+/* ==========================================
+   VIBEKART — SHOP BY CATEGORY
+========================================== */
+
+.category-section {
+    max-width: 1250px;
+    margin: 50px auto 65px;
+    padding: 0 25px;
+}
+
+/* Category Grid */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 24px;
+    padding: 12px 0;
+}
+
+/* Category Item */
+
+.category-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+
+    min-width: 0;
+    padding: 8px 0;
+
+    color: var(--color-primary);
+    text-align: center;
+}
+
+/* Circular Icon */
+
+.category-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: clamp(70px, 8vw, 108px);
+    aspect-ratio: 1 / 1;
+
+    background: var(--color-sand);
+    color: var(--color-primary);
+
+    border: 1px solid transparent;
+    border-radius: 50%;
+
+    transition: background 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.category-icon svg {
+    display: block;
+    width: 42%;
+    height: 42%;
+}
+
+/* Category Name */
+
+.category-item span {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+
+    transition: color 0.25s ease;
+}
+
+/* Hover Effect */
+
+@media (hover: hover) {
+
+    .category-item:hover .category-icon {
+        background: var(--color-primary);
+        color: var(--color-surface);
+        transform: translateY(-5px);
+    }
+
+    .category-item:hover span {
+        color: var(--color-accent);
+    }
+}
+
+/* Keyboard Accessibility */
+
+.category-item:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 5px;
+    border-radius: 10px;
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+
+    .category-grid {
+        gap: 16px;
+    }
+
+    .category-item span {
+        font-size: 13px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+    .category-section {
+        margin: 30px auto 40px;
+        padding: 0 16px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px 12px;
+        padding: 5px 0;
+    }
+
+    .category-item {
+        gap: 10px;
+    }
+
+    .category-icon {
+        width: 76px;
+        max-width: 100%;
+    }
+
+    .category-item span {
+        font-size: 12px;
+    }
+}
+
+/* Small Mobile */
+
+@media (max-width: 360px) {
+
+    .category-grid {
+        gap: 15px 8px;
+    }
+
+    .category-icon {
+        width: 60px;
+    }
+
+    .category-item span {
+        font-size: 11px;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .category-icon,
+    .category-item span {
+        transition: none;
+    }
+
+    .category-item:hover .category-icon {
+        transform: none;
+    }
+}
+/* Refined Category Icon Sizes */
+
+.category-icon {
+    width: 65px;
+}
+
+.category-icon svg {
+    width: 40%;
+    height: 40%;
+}
+
+.category-item {
+    gap: 10px;
+}
+
+@media (max-width: 700px) {
+    .category-icon {
+        width: 58px;
+    }
+}
+
+@media (max-width: 360px) {
+    .category-icon {
+        width: 48px;
+    }
+}

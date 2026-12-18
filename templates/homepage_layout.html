@@ -2,63 +2,135 @@
  
     <!-- Featured Products -->
 
-    <div class="small-container">
-        <h2 class="title">Featured Products</h2>
-        <div class="row">
-            {% for product in featured_products %}
-            <div class="col-4">
-                <a href="{% url 'detail_product' product.id %}">
-                <img src="{{ product.image.url }}"></a>
-                <h4>{{ product.title }}</h4>
-                <div class="rating">
-                    <i class="fa fa-star"></i>
-                    <i class="fa fa-star"></i>
-                    <i class="fa fa-star"></i>
-                    <i class="fa fa-star"></i>
-                    <i class="fa fa-star-o"></i>
-                </div>
-                  
-                <p>{{ product.price }}</p>
-            </div>
-            {% endfor %}
-        </div>
-        <h2 class="title">Latest Products</h2>
-        <div class="row">
-            {% for product in latest_products %}
-            <div class="col-4">
-                <a href="{% url 'detail_product' product.id %}">
-                <img src="{{ product.image.url }}"></a>
-                <h4>{{ product.title }}</h4>
-                <div class="rating">
-                    <i class="fa fa-star"></i>
-                    <i class="fa fa-star"></i>
-                    <i class="fa fa-star"></i>
-                    <i class="fa fa-star"></i>
-                    <i class="fa fa-star-o"></i>
-                </div>
-                  
-                <p>{{ product.price }}</p>
-            </div>
-            {% endfor %}
+
+{% load static %}
+
+<!-- Featured Products -->
+
+<section class="product-section">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">
+                CURATED FOR YOU
+            </span>
+
+            <h2>Featured Products</h2>
+
+            <p>Discover your everyday favourites.</p>
         </div>
 
+        <a href="{% url 'list_product' %}"
+           class="view-all">
+            View all &rarr;
+        </a>
+
     </div>
-        <!-- Offer -->
-    <div class="offer">
-        <div class="small-container">
-            <h2 class="title">Offered Products</h2>
-            <div class="row">
-                <div class="col-2">
-                    <img src="{% static 'images/exclusive.png' %}" class="offer-img">
-                </div>
-                <div class="col-2">
-                    <p>Exclusively Available on RedStore</p>
-                    <h1>Smart Band 4</h1>
-                    <small>The Mi Smart Band 4 fearures a 39.9%larger (than Mi Band 3) AMOLED color full-touch display
-                        with adjustable brightness, so everything is clear as can be.<br></small>
-                    <a href="products.html" class="btn">Buy Now &#8594;</a>
-                </div>
+
+    <div class="product-grid">
+
+        {% for product in featured_products %}
+
+        <a href="{% url 'detail_product' product.id %}"
+           class="product-card">
+
+            <div class="product-image">
+                <img src="{{ product.image.url }}"
+                     alt="{{ product.title }}"
+                     loading="lazy">
             </div>
-        </div>
+
+            <div class="product-info">
+
+                <h3>{{ product.title }}</h3>
+
+                <div class="product-bottom">
+
+                    <span class="product-price">
+                        ₹{{ product.price }}
+                    </span>
+
+                    <span class="product-arrow">
+                        &rarr;
+                    </span>
+
+                </div>
+
+            </div>
+
+        </a>
+
+        {% endfor %}
+
     </div>
-    
+
+</section>
+
+
+<!-- Latest Products -->
+
+<section class="product-section">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">
+                JUST ARRIVED
+            </span>
+
+            <h2>Latest Products</h2>
+
+            <p>Explore what's new at VibeKart.</p>
+        </div>
+
+        <a href="{% url 'list_product' %}"
+           class="view-all">
+            View all &rarr;
+        </a>
+
+    </div>
+
+    <div class="product-grid">
+
+        {% for product in latest_products %}
+
+        <a href="{% url 'detail_product' product.id %}"
+           class="product-card">
+
+            <div class="product-image">
+                <img src="{{ product.image.url }}"
+                     alt="{{ product.title }}"
+                     loading="lazy">
+            </div>
+
+            <div class="product-info">
+
+                <h3>{{ product.title }}</h3>
+
+                <div class="product-bottom">
+
+                    <span class="product-price">
+                        ₹{{ product.price }}
+                    </span>
+
+                    <span class="product-arrow">
+                        &rarr;
+                    </span>
+
+                </div>
+
+            </div>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+        <!-- Offer -->
+         
+    {% include 'offer.html' %}

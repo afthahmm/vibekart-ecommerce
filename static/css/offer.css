@@ -1,0 +1,277 @@
+
+/* ==========================================
+   VIBEKART — PREMIUM OFFER SECTION
+========================================== */
+
+.vk-offer-section,
+.vk-offer-section * {
+    box-sizing: border-box;
+}
+
+.vk-offer-section {
+    width: 100%;
+    max-width: 1300px;
+    margin: 65px auto;
+    padding: 0 30px;
+}
+
+/* Main Layout */
+
+.vk-offer-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.9fr)
+        minmax(0, 1.1fr);
+
+    align-items: stretch;
+
+    background: var(--color-primary);
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+/* ==========================================
+   OFFER CONTENT
+========================================== */
+
+.vk-offer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding: clamp(30px, 5vw, 70px);
+}
+
+.vk-offer-label {
+    display: block;
+
+    margin-bottom: 20px;
+
+    color: #D8C3A8;
+
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    line-height: 1.5;
+}
+
+.vk-offer-content h2 {
+    margin: 0 0 20px;
+
+    color: #FFFFFF;
+
+    font-size: clamp(30px, 3.8vw, 52px);
+    font-weight: 500;
+    letter-spacing: -1.5px;
+    line-height: 1.18;
+}
+
+.vk-offer-content p {
+    max-width: 360px;
+    margin: 0 0 28px;
+
+    color: var(--color-footer-text);
+
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+/* ==========================================
+   SHOP COLLECTION BUTTON
+========================================== */
+
+.vk-offer-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+
+    min-height: 48px;
+    padding: 13px 22px;
+
+    background: var(--color-bg);
+    color: var(--color-primary);
+
+    border: 1px solid var(--color-bg);
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+
+    transition: background 0.25s ease,
+                color 0.25s ease;
+}
+
+.vk-offer-button:hover {
+    background: var(--color-sand);
+    color: var(--color-primary);
+}
+
+.vk-offer-button svg {
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.vk-offer-button:hover svg {
+    transform: translate(3px, -3px);
+}
+
+.vk-offer-button:focus-visible {
+    outline: 2px solid #D8C3A8;
+    outline-offset: 5px;
+}
+
+/* ==========================================
+   RESPONSIVE OFFER IMAGE
+========================================== */
+
+.vk-offer-visual {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 350px;
+
+    background: var(--color-sand);
+    overflow: hidden;
+}
+
+.vk-offer-image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .vk-offer-section {
+        margin: 45px auto;
+        padding: 0 24px;
+    }
+
+    .vk-offer-content {
+        padding: 35px;
+    }
+
+    .vk-offer-content h2 {
+        font-size: 36px;
+    }
+
+    .vk-offer-content p {
+        font-size: 13px;
+    }
+
+    .vk-offer-visual {
+        min-height: 300px;
+    }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .vk-offer-section {
+        margin: 35px auto;
+        padding: 0 16px;
+    }
+
+    .vk-offer-layout {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        border-radius: 10px;
+    }
+
+    .vk-offer-visual {
+        order: -1;
+
+        width: 100%;
+        min-height: 0;
+        height: auto;
+    }
+
+    .vk-offer-image {
+        width: 100%;
+        height: auto;
+
+        object-fit: contain;
+    }
+
+    .vk-offer-content {
+        padding: 30px 24px;
+    }
+
+    .vk-offer-label {
+        font-size: 10px;
+        margin-bottom: 15px;
+    }
+
+    .vk-offer-content h2 {
+        font-size: 32px;
+        letter-spacing: -0.8px;
+        margin-bottom: 15px;
+    }
+
+    .vk-offer-content p {
+        font-size: 13px;
+        margin-bottom: 22px;
+    }
+
+    .vk-offer-button {
+        min-height: 44px;
+        padding: 11px 18px;
+        font-size: 12px;
+    }
+}
+
+/* Small Mobile */
+
+@media (max-width: 360px) {
+
+    .vk-offer-section {
+        padding: 0 12px;
+    }
+
+    .vk-offer-content {
+        padding: 25px 20px;
+    }
+
+    .vk-offer-content h2 {
+        font-size: 27px;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vk-offer-button,
+    .vk-offer-button svg {
+        transition: none;
+    }
+
+    .vk-offer-button:hover svg {
+        transform: none;
+    }
+}

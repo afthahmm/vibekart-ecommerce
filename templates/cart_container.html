@@ -1,60 +1,187 @@
+
 {% load static %}
 
-<div class="small-container cart-container">
+<section class="shopping-cart">
+
+    <!-- Breadcrumb -->
+
+    <nav class="product-breadcrumb" aria-label="Breadcrumb">
+        <a href="{% url 'Home' %}">Home</a>
+        <span>/</span>
+        <span aria-current="page">Shopping Cart</span>
+    </nav>
+
+    <!-- Page Heading -->
+
+    <div class="cart-heading">
+
+        <span class="section-label">
+            YOUR COLLECTION
+        </span>
+
+        <h1>Shopping Cart</h1>
+
+        <p>Review your selected products.</p>
+
+    </div>
+
     {% if cart and cart.added_items.exists %}
-    <table>
-        <thead>
-            <tr>
-                <th>Product</th>
-                <th>Quantity</th>
-                <th>Size</th>
-                <th>Subtotal</th>
-            </tr>
-        </thead>
-        <tbody>
+
+    <div class="shopping-cart-grid">
+
+        <!-- Cart Products -->
+
+        <div class="cart-products">
+
             {% for cart_item in cart.added_items.all %}
-            <tr>
-                <td>
-                    <div class="cart-info">
-                        <img src="{{ cart_item.product.image.url }}">
-                        <div>
-                            <p><strong>{{ cart_item.product.title }}</strong></p>
-                            <small>Price: ₹{{ cart_item.product.price }}</small>
-                            <br>
-                            <a href="{% url 'remove_from_cart' cart_item.id %}">Remove</a>
-                        </div>
-                    </div>
-                </td>
-                <td><input type="number" value="{{ cart_item.quantity }}" readonly></td>
-                <td><input type="number" value="{{ cart_item.size }}" readonly></td>
-                <td>₹{{ cart_item.subtotal }}</td>
-            </tr>
+
+            <article class="cart-product-card">
+
+                <!-- Product Image -->
+
+                <a href="{% url 'detail_product' cart_item.product.id %}"
+                   class="cart-product-image">
+
+                    <img src="{{ cart_item.product.image.url }}"
+                         alt="{{ cart_item.product.title }}"
+                         loading="lazy">
+
+                </a>
+
+                <!-- Product Information -->
+
+                <div class="cart-product-details">
+
+                    <a href="{% url 'detail_product' cart_item.product.id %}"
+                       class="cart-product-name">
+
+                        {{ cart_item.product.title }}
+
+                    </a>
+
+                    <p class="cart-unit-price">
+                        ₹{{ cart_item.product.price|floatformat:2 }}
+                    </p>
+
+                    {% if cart_item.size %}
+
+                    <p class="cart-product-meta">
+                        Size: {{ cart_item.size }}
+                    </p>
+
+                    {% endif %}
+
+                    <p class="cart-product-meta">
+                        Quantity: {{ cart_item.quantity }}
+                    </p>
+
+                    <a href="{% url 'remove_from_cart' cart_item.id %}"
+                       class="cart-remove">
+
+                        <i class="fa fa-trash-o"
+                           aria-hidden="true"></i>
+
+                        Remove
+
+                    </a>
+
+                </div>
+
+                <!-- Product Subtotal -->
+
+                <div class="cart-item-total">
+
+                    <span>Subtotal</span>
+
+                    <strong>
+                        ₹{{ cart_item.subtotal|floatformat:2 }}
+                    </strong>
+
+                </div>
+
+            </article>
+
             {% endfor %}
-        </tbody>
-    </table>
 
-    <div class="total-price">
-        <table>
-            <tr>
-                <td>Total</td>
-                <td><strong>₹{{ total_price }}</strong></td>
-            </tr>
-            <tr>
-                <td colspan="2" style="text-align: right;">
-                    <form method="post" action="{% url 'checkout' %}" enctype="multipart/form-data">
-                        {% csrf_token %}
-                    <input type="hidden" name="total_price" value="{{ total_price }}">
-                        <button type="submit" class="btn">Proceed to Checkout</button>
-                    </form> 
-                </td>
-            </tr>
-        </table>
+            <!-- Continue Shopping -->
+
+            <a href="{% url 'list_product' %}"
+               class="continue-shopping">
+
+                &larr; Continue Shopping
+
+            </a>
+
+        </div>
+
+        <!-- Order Summary -->
+
+        <aside class="cart-summary">
+
+            <h2>Order Summary</h2>
+
+            <div class="cart-summary-row">
+
+                <span>Subtotal</span>
+
+                <strong>
+                    ₹{{ total_price|floatformat:2 }}
+                </strong>
+
+            </div>
+
+            <div class="cart-summary-divider"></div>
+
+            <div class="cart-summary-total">
+
+                <span>Total</span>
+
+                <strong>
+                    ₹{{ total_price|floatformat:2 }}
+                </strong>
+
+            </div>
+
+            <!-- Checkout Form -->
+
+            <a href="{% url 'checkout' %}"
+                class="vk-checkout-link">
+                    Proceed to Checkout
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+
+        </aside>
+
     </div>
+
     {% else %}
-    <div style="text-align: center; padding: 50px;">
-        <h2>Your cart is empty!</h2>
-        <a href="{% url 'list_product' %}" class="btn">Go Shopping</a>
-    </div>
-    {% endif %}
-</div>
 
+    <!-- Empty Cart -->
+
+    <div class="empty-cart">
+
+        <div class="empty-cart-icon">
+
+            <i class="fa fa-shopping-bag"
+               aria-hidden="true"></i>
+
+        </div>
+
+        <h2>Your cart is empty</h2>
+
+        <p>
+            Discover something you love and add it to your cart.
+        </p>
+
+        <a href="{% url 'list_product' %}"
+           class="empty-cart-button">
+
+            Explore Products &rarr;
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</section>

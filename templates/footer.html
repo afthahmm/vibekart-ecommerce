@@ -1,0 +1,225 @@
+
+{% load static %}
+
+<footer class="vk-footer">
+
+    <div class="vk-footer-container">
+
+        <!-- Footer Top Section -->
+
+        <div class="vk-footer-top">
+
+            <div class="vk-footer-intro">
+
+                <span class="vk-footer-eyebrow">
+                    THE VIBEKART EXPERIENCE
+                </span>
+
+                <h2>Good vibes. Great finds.</h2>
+
+                <p>
+                    Discover something new for your everyday life.
+                </p>
+
+            </div>
+
+            <a href="{% url 'list_product' %}"
+               class="vk-footer-cta">
+
+                Explore Collection
+
+                <svg width="18"
+                     height="18"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M7 17L17 7"/>
+                    <path d="M7 7h10v10"/>
+
+                </svg>
+
+            </a>
+
+        </div>
+
+        <!-- Main Footer -->
+
+        <div class="vk-footer-main">
+
+            <!-- Brand Information -->
+
+            <div class="vk-footer-brand">
+
+                <a href="{% url 'Home' %}"
+                   class="vk-footer-logo">
+
+                    <img src="{% static 'images/logo-white.png' %}"
+                         alt="VibeKart"
+                         loading="lazy">
+
+                </a>
+
+                <p class="vk-footer-description">
+
+                    Thoughtfully selected products for a
+                    better everyday lifestyle.
+
+                </p>
+
+                <p class="vk-footer-tagline">
+
+                    Good vibes. Great products.
+                    Better everyday.
+
+                </p>
+
+            </div>
+
+            <!-- Explore Links -->
+
+            <div class="vk-footer-column">
+
+                <h3>Explore</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="{% url 'Home' %}">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'list_product' %}">
+                            All Products
+                        </a>
+                    </li>
+
+                    {% if user.is_authenticated %}
+
+                    <li>
+                        <a href="{% url 'orders' %}">
+                            My Orders
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'cart' %}">
+                            Shopping Cart
+                        </a>
+                    </li>
+
+                    {% else %}
+
+                    <li>
+                        <a href="{% url 'account' %}">
+                            My Account
+                        </a>
+                    </li>
+
+                    {% endif %}
+
+                </ul>
+
+            </div>
+
+            <!-- Collections -->
+
+            <div class="vk-footer-column">
+
+                <h3>Collections</h3>
+
+                <ul class="vk-footer-collections">
+
+                    <li>Fashion</li>
+
+                    <li>Electronics</li>
+
+                    <li>Beauty</li>
+
+                    <li>Home &amp; Living</li>
+
+                    <li>Watches</li>
+
+                    <li>Accessories</li>
+
+                </ul>
+
+            </div>
+
+            <!-- Brand Message -->
+
+            <div class="vk-footer-column vk-footer-message">
+
+                <h3>Made for everyday.</h3>
+
+                <p>
+
+                    From everyday essentials to
+                    your next favourite find.
+
+                </p>
+
+                <a href="{% url 'list_product' %}"
+                   class="vk-footer-text-link">
+
+                    Discover more
+
+                    <span aria-hidden="true">&rarr;</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Footer Bottom -->
+
+        <div class="vk-footer-bottom">
+
+            <p class="vk-footer-copyright">
+
+                &copy; {% now "Y" %} VibeKart.
+                All rights reserved.
+
+            </p>
+
+            <p class="vk-footer-credit">
+
+                Created by Afthah Bin Rafi.
+
+            </p>
+
+            <button type="button"
+                    class="vk-back-to-top"
+                    aria-label="Back to top"
+                    title="Back to top"
+                    onclick="window.scrollTo({top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'})">
+
+                <svg width="20"
+                     height="20"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M12 19V5"/>
+                    <path d="M5 12l7-7 7 7"/>
+
+                </svg>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</footer>

@@ -1,0 +1,112 @@
+/* ==============================
+   MOBILE RESPONSIVE LAYOUT
+================================= */
+
+@media only screen and (max-width: 600px) {
+
+    .row {
+        text-align: center;
+    }
+
+    .col-2,
+    .col-3,
+    .col-4 {
+        flex-basis: 100%;
+    }
+
+    .single-product .row {
+        text-align: left;
+    }
+
+    .single-product .col-2 {
+        padding: 20px 0;
+    }
+
+    .single-product h1 {
+        font-size: 26px;
+        line-height: 32px;
+    }
+
+    .cart-info p {
+        display: none;
+    }
+
+    /* Cart Table */
+
+    .cart-container {
+        margin: 80px auto;
+        width: 90%;
+        max-width: 1000px;
+    }
+
+    th {
+        text-align: left;
+        padding: 10px;
+        color: var(--color-surface);
+        background: var(--color-accent);
+        font-weight: normal;
+    }
+
+    td {
+        padding: 15px 10px;
+    }
+
+    td input {
+        width: 50px;
+        height: 30px;
+        padding: 5px;
+    }
+
+    td a {
+        color: var(--color-accent);
+        font-size: 13px;
+        text-decoration: none;
+    }
+
+    .cart-info img {
+        width: 100px;
+        height: 100px;
+        margin-right: 15px;
+        object-fit: cover;
+    }
+
+    .total-price {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 20px;
+    }
+
+    .total-price table {
+        border-top: 3px solid var(--color-accent);
+        width: 100%;
+        max-width: 400px;
+    }
+
+    /* Mobile Hero Banner */
+
+    .hero-banner {
+        margin: 10px auto 28px;
+        border-radius: 12px;
+    }
+
+    .hero-banner .hero-image {
+        height: 240px;
+        object-fit: cover;
+        object-position: left center;
+    }
+
+    .hero-banner .hero-content {
+        width: 52%;
+        margin-left: 5%;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(18px, 4.5vw, 26px);
+    }
+
+    .hero-label {
+        font-size: 9px;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+    }
+}

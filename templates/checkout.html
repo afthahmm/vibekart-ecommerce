@@ -1,0 +1,264 @@
+
+{% extends 'blank_layout.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="vk-checkout-page">
+
+    <!-- Breadcrumb -->
+
+    <nav class="vk-checkout-breadcrumb"
+         aria-label="Breadcrumb">
+
+        <a href="{% url 'Home' %}">Home</a>
+
+        <span>/</span>
+
+        <a href="{% url 'cart' %}">Shopping Cart</a>
+
+        <span>/</span>
+
+        <span aria-current="page">Checkout</span>
+
+    </nav>
+
+    <!-- Page Heading -->
+
+    <div class="vk-checkout-heading">
+
+        <span class="section-label">
+            COMPLETE YOUR ORDER
+        </span>
+
+        <h1>Checkout</h1>
+
+        <p>
+            Review your delivery details and order
+            before confirming your purchase.
+        </p>
+
+    </div>
+
+    <!-- Messages -->
+
+    {% if messages %}
+
+    <div class="vk-checkout-messages"
+         aria-live="polite">
+
+        {% for message in messages %}
+
+        <p class="vk-checkout-message {{ message.tags }}">
+            {{ message }}
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+    <!-- Checkout Layout -->
+
+    <form method="post"
+          action="{% url 'checkout' %}"
+          class="vk-checkout-layout">
+
+        {% csrf_token %}
+
+        <input type="hidden"
+               name="cart_id"
+               value="{{ cart.id }}">
+
+        <!-- Delivery Information -->
+
+        <div class="vk-checkout-card">
+
+            <div class="vk-checkout-card-heading">
+
+                <span class="vk-checkout-step">01</span>
+
+                <h2>Delivery details</h2>
+
+            </div>
+
+            <p class="vk-checkout-description">
+                Your saved account information.
+            </p>
+
+            <div class="vk-delivery-fields">
+
+                <div class="vk-delivery-field">
+
+                    <span>Customer Name</span>
+
+                    <p>
+                        {{ customer.name|default:request.user.username }}
+                    </p>
+
+                </div>
+
+                <div class="vk-delivery-field">
+
+                    <span>Email Address</span>
+
+                    <p>
+                        {{ request.user.email|default:"Not provided" }}
+                    </p>
+
+                </div>
+
+                <div class="vk-delivery-field">
+
+                    <span>Phone Number</span>
+
+                    <p>
+                        {{ customer.phone|default:"Not provided" }}
+                    </p>
+
+                </div>
+
+                <div class="vk-delivery-field">
+
+                    <span>Delivery Address</span>
+
+                    <p>
+                        {{ customer.address|default:"Not provided"|linebreaksbr }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="vk-delivery-confirmation">
+
+                <label>
+
+                    <input type="checkbox"
+                           name="confirm_order"
+                           value="yes"
+                           required>
+
+                    <span>
+                        I confirm that my delivery details
+                        and order information are correct.
+                    </span>
+
+                </label>
+
+            </div>
+
+            <a href="{% url 'cart' %}"
+               class="vk-checkout-back">
+
+                &larr; Back to Shopping Cart
+
+            </a>
+
+        </div>
+
+        <!-- Order Summary -->
+
+        <aside class="vk-checkout-card vk-order-summary">
+
+            <div class="vk-checkout-card-heading">
+
+                <span class="vk-checkout-step">02</span>
+
+                <h2>Order summary</h2>
+
+            </div>
+
+            <div class="vk-checkout-items">
+
+                {% for item in items %}
+
+                <div class="vk-checkout-item">
+
+                    <a href="{% url 'detail_product' item.product.id %}"
+                       class="vk-checkout-image">
+
+                        {% if item.product.image %}
+
+                        <img src="{{ item.product.image.url }}"
+                             alt="{{ item.product.title }}"
+                             loading="lazy">
+
+                        {% endif %}
+
+                    </a>
+
+                    <div class="vk-checkout-item-info">
+
+                        <h3>{{ item.product.title }}</h3>
+
+                        <p>
+                            Quantity: {{ item.quantity }}
+                        </p>
+
+                        {% if item.size %}
+
+                        <p>Size: {{ item.size }}</p>
+
+                        {% endif %}
+
+                        <strong>
+                            ₹{{ item.checkout_subtotal|floatformat:2 }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="vk-checkout-pricing">
+
+                <div class="vk-checkout-price-row">
+
+                    <span>Subtotal</span>
+
+                    <span>
+                        ₹{{ total_price|floatformat:2 }}
+                    </span>
+
+                </div>
+
+                <div class="vk-checkout-total">
+
+                    <span>Order Total</span>
+
+                    <strong>
+                        ₹{{ total_price|floatformat:2 }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <button type="submit"
+                    class="vk-place-order">
+
+                Place Order
+
+                <span aria-hidden="true">&rarr;</span>
+
+            </button>
+
+            <p class="vk-checkout-note">
+
+                Confirm your order to continue.
+                No online payment is collected on this page.
+
+            </p>
+
+        </aside>
+
+    </form>
+
+</section>
+
+{% endblock content %}

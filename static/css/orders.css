@@ -1,0 +1,505 @@
+
+/* ==========================================
+   VIBEKART — MY ORDERS
+========================================== */
+
+.vk-orders-page,
+.vk-orders-page * {
+    box-sizing: border-box;
+}
+
+.vk-orders-page {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 65vh;
+    margin: 35px auto 65px;
+    padding: 0 30px;
+}
+
+/* Breadcrumb */
+
+.vk-orders-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.vk-orders-breadcrumb a {
+    color: var(--color-muted);
+    text-decoration: none;
+}
+
+.vk-orders-breadcrumb a:hover {
+    color: var(--color-accent);
+}
+
+.vk-orders-breadcrumb [aria-current] {
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+/* Heading */
+
+.vk-orders-heading {
+    margin-bottom: 35px;
+}
+
+.vk-orders-heading h1 {
+    margin: 10px 0;
+    color: var(--color-primary);
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+}
+
+.vk-orders-heading p {
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Order List */
+
+.vk-orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* Order Card */
+
+.vk-order-card {
+    min-width: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Order Header */
+
+.vk-order-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 28px;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.vk-order-identity {
+    min-width: 0;
+}
+
+.vk-order-label {
+    display: block;
+    color: var(--color-muted);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+}
+
+.vk-order-identity h2 {
+    margin: 5px 0;
+    color: var(--color-primary);
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.vk-order-identity p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+/* ==========================================
+   ORDER STATUS
+========================================== */
+
+.vk-order-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    background: var(--color-sand);
+    color: var(--color-primary);
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.vk-status-dot {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* Order Confirmed */
+
+.vk-status-1 {
+    background: #F6EDE3;
+    color: #9C542D;
+}
+
+/* Order Processed */
+
+.vk-status-2 {
+    background: #EAEFE9;
+    color: #30443B;
+}
+
+/* Order Delivered */
+
+.vk-status-3 {
+    background: #E7F3EA;
+    color: #237A42;
+}
+
+/* Order Rejected */
+
+.vk-status-4 {
+    background: #FCEAE8;
+    color: #B42318;
+}
+
+/* ==========================================
+   ORDER PRODUCTS
+========================================== */
+
+.vk-order-products {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 25px 28px;
+}
+
+.vk-order-product {
+    display: grid;
+    grid-template-columns: 85px minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.vk-order-product:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.vk-order-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 95px;
+    padding: 5px;
+    background: var(--color-image);
+    color: var(--color-muted);
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.vk-order-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.vk-order-product-info {
+    min-width: 0;
+}
+
+.vk-order-product-info h3 {
+    margin: 0 0 10px;
+    color: var(--color-primary);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.vk-order-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.vk-order-no-items {
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+/* ==========================================
+   ORDER BOTTOM
+========================================== */
+
+.vk-order-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 28px;
+    border-top: 1px solid var(--color-border);
+}
+
+.vk-order-total {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.vk-order-total span {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.vk-order-total strong {
+    color: var(--color-primary);
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.vk-order-shop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 44px;
+    padding: 10px 18px;
+    color: var(--color-primary);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.25s ease,
+                color 0.25s ease;
+}
+
+.vk-order-shop:hover {
+    background: var(--color-primary);
+    color: #FFFFFF;
+    border-color: var(--color-primary);
+}
+
+/* ==========================================
+   EMPTY ORDERS
+========================================== */
+
+.vk-orders-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+    padding: 45px 25px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.vk-orders-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+    margin-bottom: 24px;
+    background: var(--color-sand);
+    color: var(--color-primary);
+    border-radius: 50%;
+}
+
+.vk-orders-empty h2 {
+    margin: 0 0 12px;
+    color: var(--color-primary);
+    font-size: 26px;
+    font-weight: 500;
+}
+
+.vk-orders-empty p {
+    max-width: 320px;
+    margin: 0 0 25px;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.vk-orders-empty-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    min-height: 46px;
+    padding: 12px 20px;
+    background: var(--color-primary);
+    color: #FFFFFF;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.vk-orders-empty-button:hover {
+    background: var(--color-primary-hover);
+    color: #FFFFFF;
+}
+
+/* ==========================================
+   DJANGO MESSAGES
+========================================== */
+
+.vk-orders-messages {
+    margin-bottom: 25px;
+}
+
+.vk-orders-message {
+    margin-bottom: 10px;
+    padding: 14px 18px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
+    border-radius: 6px;
+    color: var(--color-primary);
+    font-size: 13px;
+}
+
+.vk-orders-message.success {
+    background: #E7F3EA;
+    color: var(--color-success);
+    border-left-color: var(--color-success);
+}
+
+.vk-orders-message.error {
+    color: var(--color-error);
+    border-left-color: var(--color-error);
+}
+
+/* Accessibility */
+
+.vk-orders-page a:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .vk-orders-page {
+        margin: 20px auto 40px;
+        padding: 0 16px;
+    }
+
+    .vk-orders-heading {
+        margin-bottom: 25px;
+    }
+
+    .vk-orders-heading h1 {
+        font-size: 32px;
+    }
+
+    .vk-orders-heading p {
+        font-size: 13px;
+    }
+
+    .vk-order-header {
+        gap: 10px;
+        padding: 18px;
+    }
+
+    .vk-order-identity h2 {
+        font-size: 18px;
+    }
+
+    .vk-order-status {
+        padding: 7px 10px;
+        font-size: 10px;
+    }
+
+    .vk-order-products {
+        padding: 20px 18px;
+    }
+
+    .vk-order-product {
+        grid-template-columns: 65px minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .vk-order-image {
+        width: 65px;
+        height: 78px;
+    }
+
+    .vk-order-product-info h3 {
+        font-size: 14px;
+    }
+
+    .vk-order-meta {
+        font-size: 11px;
+        gap: 5px 12px;
+    }
+
+    .vk-order-bottom {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .vk-order-total strong {
+        font-size: 19px;
+    }
+
+    .vk-order-shop {
+        gap: 8px;
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .vk-orders-empty {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .vk-orders-page {
+        padding: 0 10px;
+    }
+
+    .vk-order-header {
+        flex-wrap: wrap;
+    }
+
+    .vk-order-bottom {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .vk-order-shop {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vk-order-shop {
+        transition: none;
+    }
+}
+

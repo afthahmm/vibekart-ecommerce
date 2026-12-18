@@ -1,34 +1,250 @@
-{% load getstatus %}
-<div class="small-container cart-container">
-   
-    {% if orders and orders.exists %}
-   
-    <table>
-        <thead>
-            <tr>
-                <th>order ID</th>
-                <th>Date</th>
-                <th>Total Price</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-        {% for order in orders %}
-        <tbody>
-            <tr>
-                <td>{{ order.id }}</td>
-                <td>{{ order.created_at }}</td>
-                <td>{{ order.total_price }}</td>
-                <td>{% getstatus order.order_status %}</td>
-            </tr>
-            
-        </tbody>
-        {% endfor %}
-    </table>
-  {% else %}
-    <div style="text-align: center; padding: 50px;">
-        <h2>You have no orders yet!</h2>
-        <a href="{% url 'list_product' %}" class="btn">Go Shopping</a>
-    </div>
-    {% endif %}
-</div>
 
+{% load getstatus %}
+
+<section class="vk-orders-page">
+
+    <!-- Breadcrumb -->
+
+    <nav class="vk-orders-breadcrumb"
+         aria-label="Breadcrumb">
+
+        <a href="{% url 'Home' %}">Home</a>
+
+        <span>/</span>
+
+        <span aria-current="page">My Orders</span>
+
+    </nav>
+
+    <!-- Page Heading -->
+
+    <div class="vk-orders-heading">
+
+        <span class="section-label">
+            YOUR PURCHASES
+        </span>
+
+        <h1>My Orders</h1>
+
+        <p>
+            View your purchases and check
+            the latest order status.
+        </p>
+
+    </div>
+
+    <!-- Django Messages -->
+
+    {% if messages %}
+
+    <div class="vk-orders-messages"
+         aria-live="polite">
+
+        {% for message in messages %}
+
+        <p class="vk-orders-message {{ message.tags }}">
+            {{ message }}
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+    <!-- Orders -->
+
+    {% if orders and orders.exists %}
+
+    <div class="vk-orders-list">
+
+        {% for order in orders %}
+
+        <article class="vk-order-card">
+
+            <!-- Order Header -->
+
+            <div class="vk-order-header">
+
+                <div class="vk-order-identity">
+
+                    <span class="vk-order-label">
+                        ORDER NUMBER
+                    </span>
+
+                    <h2>#{{ order.id }}</h2>
+
+                    <p>
+                        {{ order.created_at|date:"d M Y" }}
+                    </p>
+
+                </div>
+
+                <div class="vk-order-status
+                            vk-status-{{ order.order_status }}">
+
+                    <span class="vk-status-dot"></span>
+
+                    {% getstatus order.order_status %}
+
+                </div>
+
+            </div>
+
+            <!-- Purchased Products -->
+
+            <div class="vk-order-products">
+
+                {% for item in order.added_items.all %}
+
+                <div class="vk-order-product">
+
+                    <div class="vk-order-image">
+
+                        {% if item.product and item.product.image %}
+
+                        <img src="{{ item.product.image.url }}"
+                             alt="{{ item.product.title }}"
+                             loading="lazy">
+
+                        {% else %}
+
+                        <svg width="30"
+                             height="30"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.4"
+                             aria-hidden="true">
+
+                            <path d="M3 7l9-5 9 5v10l-9 5-9-5z"/>
+                            <path d="M3 7l9 5 9-5"/>
+                            <path d="M12 12v10"/>
+
+                        </svg>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="vk-order-product-info">
+
+                        {% if item.product %}
+
+                        <h3>{{ item.product.title }}</h3>
+
+                        {% else %}
+
+                        <h3>Product unavailable</h3>
+
+                        {% endif %}
+
+                        <div class="vk-order-meta">
+
+                            <span>
+                                Quantity: {{ item.quantity }}
+                            </span>
+
+                            {% if item.size %}
+
+                            <span>
+                                Size: {{ item.size }}
+                            </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                <p class="vk-order-no-items">
+                    Product details are unavailable.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- Order Footer -->
+
+            <div class="vk-order-bottom">
+
+                <div class="vk-order-total">
+
+                    <span>Order Total</span>
+
+                    <strong>
+                        ₹{{ order.total_price|floatformat:2 }}
+                    </strong>
+
+                </div>
+
+                <a href="{% url 'list_product' %}"
+                   class="vk-order-shop">
+
+                    Continue Shopping
+
+                    <span aria-hidden="true">&rarr;</span>
+
+                </a>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <!-- Empty Orders -->
+
+    <div class="vk-orders-empty">
+
+        <div class="vk-orders-empty-icon">
+
+            <svg width="42"
+                 height="42"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M3 7l9-5 9 5v10l-9 5-9-5z"/>
+                <path d="M3 7l9 5 9-5"/>
+                <path d="M12 12v10"/>
+                <path d="M7.5 4.5l9 5"/>
+
+            </svg>
+
+        </div>
+
+        <h2>No orders yet.</h2>
+
+        <p>
+            Your purchases will appear here
+            once you place your first order.
+        </p>
+
+        <a href="{% url 'list_product' %}"
+           class="vk-orders-empty-button">
+
+            Explore Products
+
+            <span aria-hidden="true">&rarr;</span>
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</section>
