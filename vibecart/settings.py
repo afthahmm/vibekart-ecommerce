@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     'product',
     'orders',
     'themes',
+    'dashboard',
 ]
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

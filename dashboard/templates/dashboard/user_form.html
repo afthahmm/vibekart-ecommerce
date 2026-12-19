@@ -1,0 +1,14 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Add user{% endblock %}
+{% block content %}
+<div class="page-head">
+    <h1>Add user</h1>
+    <a class="btn" href="{% url 'dashboard:user_list' %}">Cancel</a>
+</div>
+
+<form method="post" class="card form-card">
+    {% csrf_token %}
+    {% include 'dashboard/_form_fields.html' %}
+    <button type="submit" class="btn btn-primary">Add user</button>
+</form>
+{% endblock %}

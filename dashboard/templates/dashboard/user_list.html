@@ -1,0 +1,60 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<div class="page-head">
+    <h1>Users</h1>
+    <a class="btn btn-primary" href="{% url 'dashboard:user_add' %}">+ Add user</a>
+</div>
+
+<div class="toolbar">
+    <div class="tabs">
+        <a href="?status=active" class="{% if status == 'active' %}active{% endif %}">Active</a>
+        <a href="?status=removed" class="{% if status == 'removed' %}active{% endif %}">Removed</a>
+    </div>
+    <form method="get" class="search">
+        <input type="hidden" name="status" value="{{ status }}">
+        <input type="search" name="q" value="{{ q }}" placeholder="Username, email or phone">
+        <button type="submit" class="btn">Search</button>
+    </form>
+</div>
+
+<div class="card table-wrap">
+    <table>
+        <thead><tr><th>Username</th><th>Email</th><th>Phone</th><th>Role</th><th>Joined</th><th></th></tr></thead>
+        <tbody>
+        {% for u in page %}
+            <tr>
+                <td>{{ u.username }}</td>
+                <td>{{ u.email|default:"—" }}</td>
+                <td>{{ u.customer_profile.phone|default:"—" }}</td>
+                <td>
+                    {% if u.is_superuser %}<span class="badge">Superuser</span>
+                    {% elif u.is_staff %}<span class="badge">Staff</span>
+                    {% else %}Customer{% endif %}
+                </td>
+                <td>{{ u.date_joined|date:"d M Y" }}</td>
+                <td class="actions">
+                    {% if u.pk == request.user.pk %}
+                        <span class="muted">You</span>
+                    {% elif status == 'active' %}
+                        <form method="post" action="{% url 'dashboard:user_remove' u.pk %}"
+                              onsubmit="return confirm('Remove user &quot;{{ u.username|escapejs }}&quot;? They will no longer be able to log in.');">
+                            {% csrf_token %}
+                            <button type="submit" class="link-btn danger">Remove</button>
+                        </form>
+                    {% else %}
+                        <form method="post" action="{% url 'dashboard:user_restore' u.pk %}">
+                            {% csrf_token %}
+                            <button type="submit" class="link-btn">Restore</button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="6" class="empty">{% if q %}No users match "{{ q }}".{% else %}Nothing here yet.{% endif %}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% include 'dashboard/_pagination.html' %}
+{% endblock %}

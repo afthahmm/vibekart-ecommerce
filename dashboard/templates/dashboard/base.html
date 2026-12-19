@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dashboard{% endblock %} | VibeKart Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body>
+<div class="shell">
+    <aside class="sidebar">
+        <a class="brand" href="{% url 'dashboard:overview' %}">VibeKart <span>Admin</span></a>
+        <nav>
+            <a href="{% url 'dashboard:overview' %}" class="{% if section == 'overview' %}active{% endif %}">Overview</a>
+            <a href="{% url 'dashboard:product_list' %}" class="{% if section == 'products' %}active{% endif %}">Products</a>
+            <a href="{% url 'dashboard:order_list' %}" class="{% if section == 'orders' %}active{% endif %}">Orders</a>
+            <a href="{% url 'dashboard:user_list' %}" class="{% if section == 'users' %}active{% endif %}">Users</a>
+            <a href="{% url 'Home' %}" target="_blank" rel="noopener">View store &nearr;</a>
+        </nav>
+        <div class="sidebar-foot">
+            <span class="who">{{ request.user.username }}</span>
+            <form method="post" action="{% url 'dashboard:logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="link-btn">Log out</button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="content">
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Overview</h1></div>
+
+<div class="stats">
+    <a class="card stat" href="{% url 'dashboard:product_list' %}">
+        <span class="stat-num">{{ live_products }}</span><span class="muted">Live products</span>
+    </a>
+    <a class="card stat" href="{% url 'dashboard:product_list' %}?status=removed">
+        <span class="stat-num">{{ removed_products }}</span><span class="muted">Removed products</span>
+    </a>
+    <a class="card stat" href="{% url 'dashboard:order_list' %}?status=confirmed">
+        <span class="stat-num">{{ orders_to_process }}</span><span class="muted">New orders to process</span>
+    </a>
+    <a class="card stat" href="{% url 'dashboard:user_list' %}">
+        <span class="stat-num">{{ active_users }}</span><span class="muted">Active users</span>
+    </a>
+</div>
+
+<div class="quick">
+    <a class="btn btn-primary" href="{% url 'dashboard:product_add' %}">+ Add product</a>
+    <a class="btn" href="{% url 'dashboard:user_add' %}">+ Add user</a>
+</div>
+
+<h2>Recently added products</h2>
+<div class="card table-wrap">
+    <table>
+        <thead><tr><th></th><th>Title</th><th>Price</th><th></th></tr></thead>
+        <tbody>
+        {% for product in recent_products %}
+            <tr>
+                <td class="thumb-cell">{% if product.image %}<img class="thumb" src="{{ product.image.url }}" alt="">{% endif %}</td>
+                <td>{{ product.title }}</td>
+                <td>&#8377;{{ product.price }}</td>
+                <td class="actions"><a href="{% url 'dashboard:product_edit' product.pk %}">Edit</a></td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4" class="empty">No products yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

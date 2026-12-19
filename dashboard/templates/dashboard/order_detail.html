@@ -1,0 +1,67 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Order #{{ order.pk }}{% endblock %}
+{% block content %}
+<div class="page-head">
+    <h1>Order #{{ order.pk }} <span class="status status-{{ order.order_status }}">{{ order.get_order_status_display }}</span></h1>
+    <a class="btn" href="{% url 'dashboard:order_list' %}">&larr; All orders</a>
+</div>
+
+<div class="detail-grid">
+    <div class="card info-card">
+        <h3>Customer</h3>
+        {% if order.owner %}
+            <p><strong>{{ order.owner.name }}</strong> ({{ order.owner.user.username }})</p>
+            {% if order.owner.user.email %}<p>{{ order.owner.user.email }}</p>{% endif %}
+            <p>{{ order.owner.phone|default:"No phone" }}</p>
+            <h3>Delivery address</h3>
+            <p class="pre">{{ order.owner.address|default:"No address" }}</p>
+        {% else %}
+            <p class="muted">This customer account no longer exists.</p>
+        {% endif %}
+    </div>
+
+    <div class="card info-card">
+        <h3>Order</h3>
+        <p>Placed {{ order.created_at|date:"d M Y, H:i" }}</p>
+        <p>Last updated {{ order.updated_at|date:"d M Y, H:i" }}</p>
+        <p>Total: <strong>&#8377;{{ order.total_price }}</strong></p>
+
+        {% if actions %}
+        <h3>Update status</h3>
+        <div class="action-row">
+            {% for value, label, css in actions %}
+            <form method="post" action="{% url 'dashboard:order_update_status' order.pk %}"
+                  onsubmit="return confirm('{{ label|escapejs }} for order #{{ order.pk }}?');">
+                {% csrf_token %}
+                <input type="hidden" name="status" value="{{ value }}">
+                <button type="submit" class="btn {{ css }}">{{ label }}</button>
+            </form>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="muted">This order is {{ order.get_order_status_display|lower }}, so its status can't be changed.</p>
+        {% endif %}
+    </div>
+</div>
+
+<h2>Items</h2>
+<div class="card table-wrap">
+    <table>
+        <thead><tr><th>Product</th><th>Size</th><th>Qty</th><th>Price</th><th>Subtotal</th></tr></thead>
+        <tbody>
+        {% for row in rows %}
+            <tr>
+                <td>{% if row.item.product %}{{ row.item.product.title }}{% else %}<span class="muted">Product deleted</span>{% endif %}</td>
+                <td>{{ row.item.size }}</td>
+                <td>{{ row.item.quantity }}</td>
+                <td>{% if row.price is not None %}&#8377;{{ row.price }}{% else %}&mdash;{% endif %}</td>
+                <td>{% if row.line_total is not None %}&#8377;{{ row.line_total }}{% else %}&mdash;{% endif %}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5" class="empty">No items.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+<p class="muted note">Item prices show today's product prices. The order total is the amount recorded when the customer checked out.</p>
+{% endblock %}

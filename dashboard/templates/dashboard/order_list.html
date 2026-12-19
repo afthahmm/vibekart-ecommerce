@@ -1,0 +1,40 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Orders{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Orders</h1></div>
+
+<div class="toolbar">
+    <div class="tabs">
+        {% for tab in tabs %}
+        <a href="?status={{ tab.slug }}" class="{% if status == tab.slug %}active{% endif %}">{{ tab.label }} ({{ tab.count }})</a>
+        {% endfor %}
+    </div>
+    <form method="get" class="search">
+        <input type="hidden" name="status" value="{{ status }}">
+        <input type="search" name="q" value="{{ q }}" placeholder="Order #, customer or phone">
+        <button type="submit" class="btn">Search</button>
+    </form>
+</div>
+
+<div class="card table-wrap">
+    <table>
+        <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Placed</th><th></th></tr></thead>
+        <tbody>
+        {% for order in page %}
+            <tr>
+                <td><a href="{% url 'dashboard:order_detail' order.pk %}">#{{ order.pk }}</a></td>
+                <td>{% if order.owner %}{{ order.owner.user.username }}{% else %}<span class="muted">Deleted customer</span>{% endif %}</td>
+                <td>{{ order.item_count }}</td>
+                <td>&#8377;{{ order.total_price }}</td>
+                <td><span class="status status-{{ order.order_status }}">{{ order.get_order_status_display }}</span></td>
+                <td>{{ order.created_at|date:"d M Y, H:i" }}</td>
+                <td class="actions"><a href="{% url 'dashboard:order_detail' order.pk %}">View</a></td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="7" class="empty">{% if q %}No orders match "{{ q }}".{% else %}No orders here yet.{% endif %}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% include 'dashboard/_pagination.html' %}
+{% endblock %}

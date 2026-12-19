@@ -23,5 +23,6 @@ urlpatterns = [
     path('', include('product.urls')),
     path('customer/', include('customers.urls')),
     path('orders/', include('orders.urls')),
+    path('dashboard/', include('dashboard.urls')),
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
